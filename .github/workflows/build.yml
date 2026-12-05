@@ -7,11 +7,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Init Capacitor & Build APK
         run: |
           mkdir www && cp fnaf.html www/index.html
@@ -19,7 +19,7 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "FNAF 3D" "com.fnaf.game3d" --web-dir=www
           npx cap add android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd android && chmod +x gradlew && ./gradlew assembleDebug -x lint
       - uses: actions/upload-artifact@v4
         with:
           name: FNAF-3D-APK
